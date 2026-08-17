@@ -1,0 +1,548 @@
+/* ---------- متغیرهای رنگ ---------- */
+:root {
+  --primary: #3f51b5;
+  --primary-dark: #283593;
+  --secondary: #ffc107;
+  --danger: #dc3545;
+  --success: #28a745;
+  --info: #17a2b8;
+  --light: #f8f9fa;
+  --dark: #343a40;
+  --gray: #6c757d;
+  --border: #dee2e6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+}
+
+/* ---------- کانتینر اصلی ---------- */
+.day-details-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+/* ---------- هدر ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  background: white;
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.back-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  background: #e8eaf6;
+  padding: 8px 16px;
+  border-radius: 30px;
+}
+
+.back-link:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateX(-4px);
+}
+
+.page-header h2 {
+  margin: 0;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ---------- جدول ---------- */
+.table-wrapper {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: white;
+  overflow: hidden;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.day-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  table-layout: fixed;
+  direction: rtl;
+}
+
+.day-table th,
+.day-table td {
+  padding: 14px 16px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+
+/* عرض مشخص برای هر ستون تا با table-layout: fixed درست تقسیم بشه */
+.day-table th:nth-child(1),
+.day-table td:nth-child(1) {
+  width: 5%;
+  white-space: nowrap;
+}
+
+.day-table th:nth-child(2),
+.day-table td:nth-child(2) {
+  width: 11%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-table th:nth-child(3),
+.day-table td:nth-child(3),
+.day-table th:nth-child(4),
+.day-table td:nth-child(4) {
+  width: 9%;
+  white-space: nowrap;
+}
+
+.day-table th:nth-child(5),
+.day-table td:nth-child(5) {
+  width: 9%;
+  white-space: nowrap;
+}
+
+.day-table th:nth-child(6),
+.day-table td:nth-child(6) {
+  width: 18%;
+  white-space: normal;
+  word-break: break-word;
+  text-align: right;
+}
+
+.day-table th:nth-child(7),
+.day-table td:nth-child(7) {
+  width: 12%;
+  white-space: nowrap;
+}
+
+.day-table th:nth-child(8),
+.day-table td:nth-child(8) {
+  width: 27%;
+  min-width: 190px;
+  white-space: nowrap;
+}
+
+.day-table th {
+  background-color: #eef2ff;
+  font-weight: 600;
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.day-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.day-table tbody tr:hover {
+  background-color: #fafbff;
+}
+
+/* ردیف خارج از محدوده */
+.out-of-branch-row {
+  background-color: #fff2f0 !important;
+  border-right: 4px solid var(--danger);
+}
+
+/* بج‌های وضعیت */
+.warning-badge,
+.normal-badge {
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.warning-badge {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.normal-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* دکمه‌های عملیات */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.details-btn,
+.delete-btn {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.details-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.details-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: white;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ---------- مودال ---------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s ease;
+  direction: rtl;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal.map-modal {
+  max-width: 1100px;
+  width: 85vw;
+}
+
+.modal h3 {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  margin: 0;
+  padding: 20px 24px;
+  font-size: 1.3rem;
+  border-radius: 24px 24px 0 0;
+}
+
+/* بخش اطلاعات جزئیات */
+.details-info {
+  background: #f8f9fc;
+  padding: 20px 24px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.details-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.details-info strong {
+  color: var(--primary);
+  margin-left: 8px;
+}
+
+/* بخش ویرایش */
+.edit-section {
+  padding: 20px 24px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.edit-section h4 {
+  margin: 0 0 16px 0;
+  color: var(--dark);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-section label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 12px 0 6px 0;
+  color: var(--gray);
+}
+
+.edit-section input,
+.edit-section textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.edit-section input:focus,
+.edit-section textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2);
+}
+
+.edit-section textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* دکمه‌های مودال */
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  background: white;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 24px 24px;
+}
+
+.save-btn {
+  background: var(--success);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-btn:hover {
+  background: #1e7e34;
+  transform: translateY(-2px);
+}
+
+.cancel-btn {
+  background: var(--gray);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* بخش نقشه‌ها (در صورت استفاده در آینده) */
+.maps-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 24px;
+  background: #f5f7fa;
+}
+
+.map-box {
+  flex: 1;
+  min-width: 280px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.map-box h4 {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--primary);
+  color: white;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.no-coord {
+  height: 300px;
+  background: #f1f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 20px;
+}
+
+.map-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.map-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.neshan-popup {
+  font-family: inherit;
+  line-height: 1.6;
+  direction: rtl;
+  text-align: right;
+  min-width: 200px;
+}
+
+.neshan-popup strong {
+  color: var(--primary);
+  margin-left: 5px;
+}
+
+.ol-popup {
+  position: absolute;
+  background-color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  font-family: inherit;
+  direction: rtl;
+}
+
+.ol-popup:after {
+  top: 100%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+  border-top-color: white;
+  border-width: 8px;
+  left: 50%;
+  margin-left: -8px;
+}
+
+/* حالت خالی و لودینگ */
+.empty-state,
+.day-loading {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--gray);
+  font-size: 1.1rem;
+}
+
+.day-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .day-details-container {
+    padding: 16px;
+  }
+  .day-table th,
+  .day-table td {
+    padding: 10px 8px;
+    font-size: 0.75rem;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .details-btn, .delete-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .modal {
+    width: 95%;
+    max-height: 95vh;
+  }
+  .details-info {
+    grid-template-columns: 1fr;
+  }
+  .maps-container {
+    flex-direction: column;
+  }
+}

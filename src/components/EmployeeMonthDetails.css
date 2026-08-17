@@ -1,0 +1,159 @@
+.month-details-container {
+  padding: 20px;
+  background: #f7f8fa;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+/* Header */
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.back-link {
+  text-decoration: none;
+  color: #3498db;
+  font-weight: 500;
+}
+
+.employee-title h2 {
+  margin: 0;
+}
+
+.month-badge {
+  margin-top: 5px;
+  display: inline-block;
+  background: #eee;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* Summary */
+.month-summary {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  flex: 1;
+  padding: 15px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.summary-card.blue {
+  border-right: 5px solid #3498db;
+}
+
+.summary-card.green {
+  border-right: 5px solid #2ecc71;
+}
+
+.summary-card.red {
+  border-right: 5px solid #e74c3c;
+}
+
+/* Table */
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.details-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  background: white;
+  table-layout: fixed;
+}
+
+.details-table th,
+.details-table td {
+  padding: 12px 8px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.details-table th {
+  background: #f1f3f6;
+  font-weight: 600;
+  border-bottom: 2px solid #e3e6ea;
+}
+
+.details-table tbody tr {
+  border-bottom: 1px solid #eef0f3;
+}
+
+.details-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.details-table tbody tr:hover {
+  background: #f9fafc;
+}
+
+/* Button */
+.details-btn {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #3498db;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.month-loading {
+  text-align: center;
+  padding: 50px;
+  font-size: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+
+.row-outside {
+  background-color: #fff2f0;
+}
+
+.badge-outside,
+.badge-inside {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.badge-outside {
+  background-color: #ffe6e5;
+  color: #c0392b;
+}
+
+.badge-inside {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
